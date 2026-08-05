@@ -50,6 +50,7 @@
     background:radial-gradient(120% 90% at 50% 22%, #3a1e0b 0%, #1c1207 34%, #0b0806 62%)}
   .moon{position:absolute;top:12%;left:50%;transform:translateX(-50%);width:220px;height:220px;border-radius:50%;
     background:radial-gradient(circle at 40% 40%, #d8cca0 0%, #b7ac86 40%, #6c6650 100%);filter:blur(1px);opacity:.16}
+  .cover{position:relative;z-index:2;width:clamp(150px,26vw,230px);aspect-ratio:1;border-radius:14px;object-fit:cover;margin-bottom:26px;border:1px solid var(--gold-dim);box-shadow:0 0 0 1px rgba(232,179,74,.15),0 18px 50px rgba(0,0,0,.6),0 0 60px rgba(224,138,42,.25)}
   .hero .title{font-family:var(--display);font-weight:900;line-height:.98;letter-spacing:1px;
     font-size:clamp(46px,10vw,120px);color:#f6ead2;text-shadow:0 0 34px rgba(224,138,42,.32);position:relative;z-index:2;
     animation:flicker 5s infinite}
@@ -163,6 +164,7 @@
 <main>
   <header class="hero" id="top">
     <div class="moon"></div>
+    <img class="cover" src="https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f8266f0fa92b01f864c1ae40b" alt="Folklore Fangirl podcast cover" width="230" height="230">
     <div class="eyebrow" style="z-index:2">A podcast of the world's monsters</div>
     <h1 class="title">Folklore<br>Fangirl</h1>
     <p class="sub">Every legend has a home. Wander the world's hauntings — the household spirits, the child-stealers, the things that wait at the threshold — one creature at a time.</p>
@@ -242,7 +244,7 @@
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
 <script>
 /* ---------------- data ---------------- */
-const SPOTIFY_URL = "https://open.spotify.com/"; /* TODO: replace with Janae's Folklore Fangirl show link */
+const SPOTIFY_URL = "https://open.spotify.com/show/0kEcElmUBDokVwHwmCounS";
 
 const CATS = {
   household:     {label:"Household & Domestic",      color:"#e79433"},
