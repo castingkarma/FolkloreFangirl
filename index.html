@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folklore Fangirl — a podcast by Janae</title>
+<meta name="description" content="Folklore Fangirl — creatures, spirits, and monsters of the world's folklore, one episode at a time. An interactive map of the legends.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0b0f; --bg2:#101219; --ink:#e9e2d0; --muted:#9a917d; --faint:#5f5a4d;
+    --gold:#e8b34a; --gold-dim:#b98a2e; --blood:#a8342a; --line:#2a2620;
+    --household:#e8952e; --threshold:#cdbfa0; --childstealing:#33b7ae; --regional:#e0559b;
+    --weather:#d1443a; --corpse:#a074ff; --protective:#5fbf5a; --bonus:#4a95e6;
+    --serif:"EB Garamond",Georgia,serif; --display:"Cinzel Decorative",serif; --head:"Cinzel",serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.7;
+    overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  a{color:var(--gold);text-decoration:none}
+  h1,h2,h3{font-family:var(--head);font-weight:600;letter-spacing:.5px;margin:0}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+  .eyebrow{font-family:var(--head);text-transform:uppercase;letter-spacing:4px;font-size:12px;color:var(--gold-dim)}
+
+  /* ambient layers */
+  #embers{position:fixed;inset:0;z-index:1;pointer-events:none}
+  .fog{position:fixed;inset:-20% -20%;z-index:0;pointer-events:none;opacity:.5;
+    background:radial-gradient(60% 50% at 20% 30%, rgba(90,80,60,.10), transparent 60%),
+               radial-gradient(50% 60% at 80% 70%, rgba(70,90,110,.10), transparent 60%);
+    animation:drift 40s ease-in-out infinite alternate}
+  @keyframes drift{from{transform:translate(0,0)}to{transform:translate(4%, -3%)}}
+  .grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+    background-image:radial-gradient(rgba(255,255,255,.6) .5px, transparent .5px);background-size:3px 3px}
+  main{position:relative;z-index:3}
+
+  /* nav */
+  nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;
+    padding:14px 22px;background:linear-gradient(#0a0b0fdd,#0a0b0f00);backdrop-filter:blur(3px)}
+  nav .brand{font-family:var(--display);font-size:18px;color:var(--gold);letter-spacing:1px}
+  nav .links{display:flex;gap:22px;font-family:var(--head);font-size:13px;text-transform:uppercase;letter-spacing:2px}
+  nav .links a{color:var(--muted)}nav .links a:hover{color:var(--gold)}
+  @media(max-width:720px){nav .links{display:none}}
+
+  /* hero */
+  header.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:80px 22px 40px;
+    background:radial-gradient(120% 90% at 50% 30%, #16131a 0%, #0a0b0f 60%)}
+  .moon{position:absolute;top:12%;left:50%;transform:translateX(-50%);width:220px;height:220px;border-radius:50%;
+    background:radial-gradient(circle at 40% 40%, #d8cca0 0%, #b7ac86 40%, #6c6650 100%);filter:blur(1px);opacity:.16}
+  .hero .title{font-family:var(--display);font-weight:900;line-height:.98;letter-spacing:1px;
+    font-size:clamp(46px,10vw,120px);color:#f0e7cf;text-shadow:0 0 30px rgba(232,179,74,.25);position:relative;z-index:2;
+    animation:flicker 5s infinite}
+  @keyframes flicker{0%,100%{text-shadow:0 0 30px rgba(232,179,74,.22)}
+    48%{text-shadow:0 0 24px rgba(232,179,74,.16)}50%{text-shadow:0 0 40px rgba(232,179,74,.30)}52%{text-shadow:0 0 22px rgba(232,179,74,.15)}}
+  .hero .sub{margin-top:14px;font-size:clamp(16px,2.4vw,22px);color:var(--muted);font-style:italic;max-width:640px;z-index:2}
+  .hero .by{margin-top:8px;font-family:var(--head);letter-spacing:3px;text-transform:uppercase;font-size:13px;color:var(--gold-dim);z-index:2}
+  .cta{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;z-index:2}
+  .btn{font-family:var(--head);text-transform:uppercase;letter-spacing:2px;font-size:13px;padding:13px 26px;border-radius:2px;
+    border:1px solid var(--gold-dim);color:var(--gold);background:rgba(232,179,74,.05);cursor:pointer;transition:.2s}
+  .btn:hover{background:rgba(232,179,74,.14);box-shadow:0 0 24px rgba(232,179,74,.2)}
+  .btn.solid{background:var(--gold);color:#14100a;border-color:var(--gold)}
+  .btn.solid:hover{box-shadow:0 0 30px rgba(232,179,74,.45)}
+  .scrollcue{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);color:var(--faint);font-size:12px;
+    letter-spacing:3px;font-family:var(--head);text-transform:uppercase;animation:bob 2.4s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translate(-50%,0);opacity:.6}50%{transform:translate(-50%,8px);opacity:1}}
+
+  section{padding:90px 0;position:relative}
+  .section-head{text-align:center;margin-bottom:14px}
+  .section-head h2{font-family:var(--display);font-size:clamp(30px,5vw,54px);color:#efe6ce}
+  .section-head p{color:var(--muted);font-style:italic;margin-top:8px}
+  .rule{width:120px;height:1px;margin:18px auto 0;background:linear-gradient(90deg,transparent,var(--gold-dim),transparent)}
+
+  /* MAP */
+  #map-section{background:linear-gradient(#0a0b0f,#0c0e14)}
+  .legend{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:22px auto 20px;max-width:900px}
+  .legend .chip{display:inline-flex;align-items:center;gap:7px;font-family:var(--head);font-size:12px;letter-spacing:1px;
+    text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer;
+    transition:.15s;background:rgba(255,255,255,.02)}
+  .legend .chip:hover{border-color:var(--gold-dim);color:var(--ink)}
+  .legend .chip .dot{width:11px;height:11px;border-radius:50%;box-shadow:0 0 8px currentColor}
+  .legend .chip.off{opacity:.32;filter:grayscale(.7)}
+  .mapwrap{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;
+    background:radial-gradient(120% 120% at 50% 0%, #12131a, #090a0e);box-shadow:inset 0 0 120px rgba(0,0,0,.7)}
+  #worldmap{display:block;width:100%;height:auto;cursor:grab}
+  #worldmap:active{cursor:grabbing}
+  .land{fill:#1b1a17;stroke:#3a3529;stroke-width:.4;transition:fill .3s}
+  .graticule{fill:none;stroke:#241f18;stroke-width:.3}
+  .sphere{fill:#0c0d12;stroke:#3a3529;stroke-width:.6}
+  .pin{cursor:pointer;transition:.15s}
+  .pin .halo{fill:currentColor;opacity:.22;animation:pulse 3s ease-in-out infinite}
+  .pin .core{fill:currentColor;stroke:#0a0b0f;stroke-width:.6}
+  .pin:hover .core{stroke:#fff}
+  .pin.dim{opacity:.08;pointer-events:none}
+  @keyframes pulse{0%,100%{transform:scale(1);opacity:.22}50%{transform:scale(1.8);opacity:.05}}
+  .maphint{position:absolute;bottom:10px;right:14px;font-family:var(--head);font-size:11px;letter-spacing:2px;
+    text-transform:uppercase;color:var(--faint);pointer-events:none}
+  .maploading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);
+    font-style:italic;font-size:16px}
+
+  /* creature panel */
+  .panel{position:fixed;top:0;right:0;height:100%;width:min(420px,90vw);z-index:60;transform:translateX(105%);
+    transition:transform .35s cubic-bezier(.4,0,.2,1);background:linear-gradient(#12100c,#0a0906);
+    border-left:1px solid var(--gold-dim);box-shadow:-30px 0 60px rgba(0,0,0,.6);padding:34px 30px;overflow-y:auto}
+  .panel.open{transform:translateX(0)}
+  .panel .x{position:absolute;top:16px;right:18px;font-size:24px;color:var(--muted);cursor:pointer;font-family:var(--head)}
+  .panel .x:hover{color:var(--gold)}
+  .panel .cat-tag{display:inline-flex;align-items:center;gap:7px;font-family:var(--head);font-size:11px;letter-spacing:2px;
+    text-transform:uppercase;padding:5px 12px;border-radius:999px;border:1px solid;margin-bottom:14px}
+  .panel h3{font-family:var(--display);font-size:34px;color:#f0e7cf;line-height:1.05}
+  .panel .origin{color:var(--gold-dim);font-family:var(--head);letter-spacing:2px;text-transform:uppercase;font-size:12px;margin-top:6px}
+  .panel .lore{margin-top:18px;color:var(--ink);font-size:17px}
+  .panel .listen{margin-top:24px}
+  .panel .draft{margin-top:18px;font-size:13px;color:var(--faint);font-style:italic;border-top:1px solid var(--line);padding-top:14px}
+
+  /* episodes */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:30px}
+  .card{border:1px solid var(--line);border-radius:8px;padding:18px 18px 20px;background:rgba(255,255,255,.015);
+    transition:.2s;cursor:pointer;position:relative;overflow:hidden}
+  .card:hover{border-color:var(--gold-dim);transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.4)}
+  .card .cat-tag{display:inline-flex;align-items:center;gap:6px;font-family:var(--head);font-size:10px;letter-spacing:1.5px;
+    text-transform:uppercase;padding:3px 9px;border-radius:999px;border:1px solid;margin-bottom:10px}
+  .card h3{font-family:var(--head);font-size:21px;color:#efe6ce}
+  .card .origin{color:var(--muted);font-size:13px;font-family:var(--head);letter-spacing:1px;text-transform:uppercase;margin-top:3px}
+  .card .lore{color:var(--muted);font-size:15px;margin-top:10px}
+
+  /* categories */
+  .cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:30px}
+  .cat-cell{border:1px solid var(--line);border-radius:8px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start}
+  .cat-cell .swatch{width:16px;height:16px;border-radius:50%;margin-top:4px;flex:none;box-shadow:0 0 12px currentColor}
+  .cat-cell .n{font-family:var(--head);font-size:15px;color:var(--ink);letter-spacing:.5px}
+  .cat-cell .d{color:var(--muted);font-size:14px;margin-top:2px}
+
+  /* about */
+  #about{background:linear-gradient(#0c0e14,#0a0b0f)}
+  .about-inner{max-width:760px;margin:0 auto;text-align:center}
+  .about-inner p{color:var(--ink);font-size:19px}
+  .about-inner .drop::first-letter{font-family:var(--display);font-size:64px;float:left;line-height:.8;padding:6px 12px 0 0;color:var(--gold)}
+
+  footer{text-align:center;padding:70px 22px 50px;border-top:1px solid var(--line);position:relative;z-index:3}
+  footer .ff{font-family:var(--display);color:var(--gold);font-size:22px;letter-spacing:1px}
+  footer p{color:var(--faint);font-size:14px;margin-top:10px}
+  .subscribe{display:flex;gap:12px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="fog"></div>
+<canvas id="embers"></canvas>
+<div class="grain"></div>
+
+<nav>
+  <div class="brand">Folklore Fangirl</div>
+  <div class="links">
+    <a href="#map-section">The Map</a>
+    <a href="#episodes">Episodes</a>
+    <a href="#categories">Categories</a>
+    <a href="#about">About</a>
+  </div>
+</nav>
+
+<main>
+  <header class="hero">
+    <div class="moon"></div>
+    <div class="eyebrow" style="z-index:2">A podcast of the world's monsters</div>
+    <h1 class="title">Folklore<br>Fangirl</h1>
+    <p class="sub">Every legend has a home. Wander the world's hauntings — the household spirits, the child-stealers, the things that wait at the threshold — one creature at a time.</p>
+    <div class="by">Hosted by Janae</div>
+    <div class="cta">
+      <a class="btn solid" id="spotifyBtn" href="#" target="_blank" rel="noopener">▶ Listen on Spotify</a>
+      <a class="btn" href="#map-section">Explore the Map</a>
+    </div>
+    <div class="scrollcue">Scroll into the dark</div>
+  </header>
+
+  <section id="map-section">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">The Atlas of the Uncanny</div>
+        <h2>Where the Legends Live</h2>
+        <p>Every pin is a creature. Tap a category to filter — tap a pin to open its tale.</p>
+        <div class="rule"></div>
+      </div>
+      <div class="legend" id="legend"></div>
+      <div class="mapwrap">
+        <svg id="worldmap" viewBox="0 0 1000 520" role="img" aria-label="World map of folklore creatures"></svg>
+        <div class="maphint">drag to pan · scroll to zoom</div>
+        <div class="maploading" id="maploading">Summoning the map…</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="episodes">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">The Bestiary</div>
+        <h2>Episodes</h2>
+        <p>Every creature Janae has hunted down, gathered in one place.</p>
+        <div class="rule"></div>
+      </div>
+      <div class="grid" id="epgrid"></div>
+    </div>
+  </section>
+
+  <section id="categories">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">How the Monsters Sort</div>
+        <h2>The Eight Kinds</h2>
+        <div class="rule"></div>
+      </div>
+      <div class="cat-grid" id="catgrid"></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about-inner">
+      <div class="eyebrow">About the Show</div>
+      <h2 style="font-family:var(--display);font-size:clamp(28px,5vw,46px);color:#efe6ce;margin-top:6px">The Fangirl</h2>
+      <div class="rule" style="margin:16px auto 26px"></div>
+      <p class="drop">Long before everything else that constantly demands our attention, people explained the world through stories — spirits in the house, things watching from the forest, the feeling that something is always just out of sight. A lot of those beliefs never really went away, and I love exploring them. I'm Janae, and on Folklore Fangirl I bring one legend to life at a time — where it came from, what it wanted, and why our ancestors were so sure it was real. Pull up a chair by the fire.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="ff">Folklore Fangirl</div>
+  <p>A podcast by Janae · New hauntings on Spotify</p>
+  <div class="subscribe">
+    <a class="btn solid" id="spotifyBtn2" href="#" target="_blank" rel="noopener">▶ Follow on Spotify</a>
+  </div>
+  <p style="margin-top:22px;opacity:.7">Leave the porch light on.</p>
+</footer>
+
+<div class="panel" id="panel">
+  <div class="x" id="panelX">✕</div>
+  <div id="panelBody"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+<script>
+/* ---------------- data ---------------- */
+const SPOTIFY_URL = "https://open.spotify.com/"; /* TODO: replace with Janae's Folklore Fangirl show link */
+
+const CATS = {
+  household:     {label:"Household & Domestic",      color:"#e8952e"},
+  threshold:     {label:"Threshold & Liminal",       color:"#cdbfa0"},
+  childstealing: {label:"Child-Stealing / Replacing",color:"#33b7ae"},
+  regional:      {label:"Localized / Regional",      color:"#e0559b"},
+  weather:       {label:"Weather-Associated",        color:"#d1443a"},
+  corpse:        {label:"Corpse-Adjacent / Undead",  color:"#a074ff"},
+  protective:    {label:"Protective Monsters",       color:"#5fbf5a"},
+  bonus:         {label:"Bonus Episodes",            color:"#4a95e6"}
+};
+
+/* Janae's real episodes — Folklore Fangirl. Category = her legend; some are judgment calls (easy to retag). */
+const CREATURES = [
+  {ep:"3.5", name:"Pontianak",        origin:"Malaysia & Indonesia",   lat:0.0,   lng:109.3, cat:"corpse",        lore:"The vengeful undead spirit of a woman who died in childbirth — drawn by the living, and by the cry of a child."},
+  {ep:"3.4", name:"Baba Yaga",        origin:"Slavic Russia",          lat:56.0,  lng:45.0,  cat:"regional",      lore:"The witch of the deep wood in a hut on chicken legs — help or horror, and it's never clear which until it's far too late."},
+  {ep:"3.3", name:"Qalupalik",        origin:"Inuit · Arctic",         lat:69.0,  lng:-52.0, cat:"childstealing", lore:"A green sea-dweller of Inuit legend who hums beneath the ice and snatches children who wander too close to the water's edge."},
+  {ep:"3.2", name:"Changeling",       origin:"Ireland · British Isles",lat:53.1,  lng:-7.7,  cat:"childstealing", lore:"A fairy left in the cradle in place of a stolen human infant — old, strange, and wrong in ways a mother always senses."},
+  {ep:"3.1", name:"El Cucuy",         origin:"Spain · Latin America",  lat:40.0,  lng:-3.7,  cat:"childstealing", lore:"The boogeyman whispered about at bedtime across Latin America — he waits in the dark for children who misbehave."},
+  {ep:"2.7", name:"Hel",              origin:"Norse",                  lat:60.5,  lng:8.5,   cat:"corpse",        lore:"The Norse goddess who rules the realm of the dead — half living, half corpse — receiving those who die of sickness and old age."},
+  {ep:"2.6", name:"Bunyip",           origin:"Australia",              lat:-33.0, lng:146.0, cat:"regional",      lore:"A creature of the swamps, rivers, and billabongs of Aboriginal Australia — described a hundred ways, all of them dangerous."},
+  {ep:"2.5", name:"Barghest",         origin:"Northern England",       lat:54.0,  lng:-1.5,  cat:"corpse",        lore:"A monstrous black hound of the moors and lonely roads, eyes like coals — to see it is to hear that death is near."},
+  {ep:"2.4", name:"Anubis",           origin:"Ancient Egypt",          lat:26.0,  lng:31.0,  cat:"protective",    lore:"The jackal-headed guardian of the dead — guide to the afterlife, keeper of the scales, protector of the tomb."},
+  {ep:"2.3", name:"Papa Legba",       origin:"Haiti · Vodou",          lat:18.9,  lng:-72.3, cat:"threshold",     lore:"The old man at the crossroads who opens the way between the human world and the spirits — no rite begins without him."},
+  {ep:"2.2", name:"Hecate",           origin:"Ancient Greece",         lat:38.0,  lng:23.7,  cat:"threshold",     lore:"Goddess of magic, night, and the crossroads — she stands between worlds, torch in hand, where three roads meet."},
+  {ep:"2.1", name:"La Patasola",      origin:"Colombia · Andes",       lat:4.6,   lng:-74.1, cat:"regional",      lore:"A one-legged forest spirit of the South American wilds who lures lone men deep into the trees when the light fades."},
+  {ep:"1.7", name:"Brownies",         origin:"Scotland",               lat:56.5,  lng:-4.2,  cat:"household",     lore:"Helpful household spirits who do the work by night — but offer them clothes as thanks and they leave, insulted, forever."},
+  {ep:"1.6", name:"Lutins",           origin:"France",                 lat:47.0,  lng:2.4,   cat:"household",     lore:"French hobgoblin house-spirits — helpful, mischievous, and quick to tangle the horses' manes if crossed."},
+  {ep:"1.5", name:"Kobolds",          origin:"Germany",                lat:51.0,  lng:10.0,  cat:"household",     lore:"Playful German house-spirits who bring comfort or chaos — help with the chores, or hide your things and rattle the walls."},
+  {ep:"1.4", name:"Zashiki-warashi",  origin:"Japan · Tōhoku",         lat:39.7,  lng:141.1, cat:"protective",    lore:"A childlike spirit that lives in the corners of a house, bringing good fortune to the family lucky enough to keep it."},
+  {ep:"1.3", name:"Lares & Penates",  origin:"Ancient Rome",           lat:41.9,  lng:12.5,  cat:"protective",    lore:"The household gods of Rome who guarded the home, the family, and the food stores — honored daily at the hearth."},
+  {ep:"1.2", name:"The Duppies",      origin:"Jamaica · Caribbean",    lat:18.1,  lng:-77.3, cat:"corpse",        lore:"Restless spirits of the dead in Caribbean folklore — some mischievous, some malevolent, all best left undisturbed after dark."},
+  {ep:"1.1", name:"The Domovoi",      origin:"Russia · Slavic",        lat:55.75, lng:37.62, cat:"household",     lore:"The protective house-spirit of Slavic folklore, behind the stove or in the walls — guardian of the family so long as the home is kept and respected."},
+  {ep:"Bonus", name:"Snow White — Origin Story", origin:"Germany · Grimm", lat:50.9, lng:11.4, cat:"bonus", lore:"Origin Stories: the older, darker roots beneath the version most of us grew up watching."},
+  {ep:"Bonus", name:"Shrek — Origin Story",      origin:"Origin Stories",  lat:42.5, lng:-73.8, cat:"bonus", lore:"Origin Stories: how the ogre of the picture book became the ogre of the screen."},
+  {ep:"Bonus", name:"The Knockers — Side Story", origin:"Cornwall, England",lat:50.3, lng:-5.0,  cat:"bonus", lore:"Side Story: small, unseen presences deep in the mines whose tapping is a warning — or a lure."},
+  {ep:"Bonus", name:"Nuppeppō — Side Story",     origin:"Japan",           lat:35.0, lng:137.5, cat:"bonus", lore:"Side Story: a strange, shambling lump of a spirit that appears in quiet places where people rarely linger."},
+  {ep:"Bonus", name:"Corgi — Side Story",        origin:"Wales",           lat:52.1, lng:-3.8,  cat:"bonus", lore:"Side Story: look closely at an ordinary corgi and you may glimpse the faint outline of the Fair Folk's saddle it once wore."}
+];
+
+/* ---------------- embers ---------------- */
+(function(){
+  const c=document.getElementById('embers'),x=c.getContext('2d');let w,h,ps=[];
+  function rs(){w=c.width=innerWidth;h=c.height=innerHeight;}
+  function mk(){return{x:Math.random()*w,y:h+Math.random()*h,r:Math.random()*1.8+.4,s:Math.random()*.5+.2,a:Math.random()*.5+.2,d:Math.random()*.4-.2}}
+  rs();for(let i=0;i<70;i++)ps.push(mk());
+  function loop(){x.clearRect(0,0,w,h);for(const p of ps){p.y-=p.s;p.x+=p.d;if(p.y<-10){Object.assign(p,mk())}
+    x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle='rgba(232,179,74,'+p.a+')';x.shadowColor='rgba(232,179,74,.8)';x.shadowBlur=6;x.fill()}requestAnimationFrame(loop)}
+  loop();addEventListener('resize',rs);
+})();
+
+/* ---------------- spotify links ---------------- */
+document.querySelectorAll('#spotifyBtn,#spotifyBtn2').forEach(a=>a.href=SPOTIFY_URL);
+
+/* ---------------- legend ---------------- */
+const active=new Set(Object.keys(CATS));
+const legend=document.getElementById('legend');
+Object.entries(CATS).forEach(([k,v])=>{
+  const chip=document.createElement('div');chip.className='chip';chip.dataset.k=k;
+  chip.innerHTML=`<span class="dot" style="color:${v.color};background:${v.color}"></span>${v.label}`;
+  chip.onclick=()=>{ if(active.has(k)){active.delete(k);chip.classList.add('off')} else {active.add(k);chip.classList.remove('off')} applyFilter(); };
+  legend.appendChild(chip);
+});
+
+/* ---------------- categories section ---------------- */
+const CATDESC={
+  household:"Spirits bound to the home and hearth — fed, feared, and never quite trusted.",
+  threshold:"Beings of doorways, crossroads, and the in-between — where one world leaks into another.",
+  childstealing:"The takers and swappers of children — every parent's oldest fear given a face.",
+  regional:"Legends rooted to one lake, one wood, one valley — you only meet them there.",
+  weather:"Monsters of storm, frost, and blight — the weather with a will of its own.",
+  corpse:"The restless dead and the things that feed on them.",
+  protective:"Guardians and gatekeepers — dangerous, but on the right side.",
+  bonus:"Off-the-map extras, deep cuts, and listener requests."
+};
+const catgrid=document.getElementById('catgrid');
+Object.entries(CATS).forEach(([k,v])=>{
+  const cell=document.createElement('div');cell.className='cat-cell';
+  cell.innerHTML=`<span class="swatch" style="color:${v.color};background:${v.color}"></span>
+    <div><div class="n">${v.label}</div><div class="d">${CATDESC[k]||''}</div></div>`;
+  catgrid.appendChild(cell);
+});
+
+/* ---------------- episode cards ---------------- */
+const epgrid=document.getElementById('epgrid');
+CREATURES.forEach(cr=>{
+  const v=CATS[cr.cat];
+  const card=document.createElement('div');card.className='card';
+  card.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span class="cat-tag" style="margin:0;color:${v.color};border-color:${v.color}44"><span style="width:7px;height:7px;border-radius:50%;background:${v.color};box-shadow:0 0 6px ${v.color}"></span>${v.label}</span>
+      <span style="font-family:var(--head);font-size:11px;letter-spacing:1px;color:var(--faint)">${cr.ep}</span></div>
+    <h3>${cr.name}</h3><div class="origin">${cr.origin}</div><div class="lore">${cr.lore}</div>`;
+  card.onclick=()=>openPanel(cr);
+  epgrid.appendChild(card);
+});
+
+/* ---------------- panel ---------------- */
+const panel=document.getElementById('panel'),panelBody=document.getElementById('panelBody');
+function openPanel(cr){
+  const v=CATS[cr.cat];
+  panelBody.innerHTML=`
+    <span class="cat-tag" style="color:${v.color};border-color:${v.color}">
+      <span style="width:8px;height:8px;border-radius:50%;background:${v.color};box-shadow:0 0 8px ${v.color}"></span>${v.label}</span>
+    <h3>${cr.name}</h3>
+    <div class="origin">Episode ${cr.ep} · ${cr.origin}</div>
+    <p class="lore">${cr.lore}</p>
+    <div class="listen"><a class="btn solid" href="${cr.episode||SPOTIFY_URL}" target="_blank" rel="noopener">▶ Listen to this episode</a></div>
+    <div class="draft">Episode link pending — this opens the show for now. Send the Spotify show link and every pin gets its real episode.</div>`;
+  panel.classList.add('open');
+}
+document.getElementById('panelX').onclick=()=>panel.classList.remove('open');
+
+/* ---------------- world map ---------------- */
+let pinSel=null;
+function applyFilter(){ if(pinSel) pinSel.classed('dim', d=>!active.has(d.cat)); }
+
+d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json").then(world=>{
+  document.getElementById('maploading').style.display='none';
+  const svg=d3.select('#worldmap'),W=1000,H=520;
+  const land=topojson.feature(world,world.objects.countries);
+  const proj=d3.geoNaturalEarth1().fitSize([W,H],{type:"Sphere"});
+  const path=d3.geoPath(proj);
+  const g=svg.append('g');
+  g.append('path').attr('class','sphere').attr('d',path({type:"Sphere"}));
+  g.append('path').attr('class','graticule').attr('d',path(d3.geoGraticule10()));
+  g.append('path').datum(land).attr('class','land').attr('d',path);
+
+  const pins=g.append('g').selectAll('g.pin').data(CREATURES).enter().append('g')
+    .attr('class','pin').style('color',d=>CATS[d.cat].color)
+    .attr('transform',d=>{const p=proj([d.lng,d.lat]);return `translate(${p[0]},${p[1]})`})
+    .on('click',(e,d)=>openPanel(d));
+  pins.append('circle').attr('class','halo').attr('r',9);
+  pins.append('circle').attr('class','core').attr('r',3.6);
+  pins.append('title').text(d=>d.name+' — '+d.origin);
+  pinSel=pins;
+
+  const zoom=d3.zoom().scaleExtent([1,7]).translateExtent([[0,0],[W,H]]).on('zoom',ev=>{
+    g.attr('transform',ev.transform);
+    pins.selectAll('.core').attr('r',3.6/Math.sqrt(ev.transform.k));
+    pins.selectAll('.halo').attr('r',9/Math.sqrt(ev.transform.k));
+  });
+  svg.call(zoom);
+}).catch(()=>{
+  document.getElementById('maploading').textContent='The map could not be summoned — check your connection and reload.';
+});
+</script>
+</body>
+</html>
