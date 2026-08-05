@@ -10,8 +10,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0a0b0f; --bg2:#101219; --ink:#e9e2d0; --muted:#9a917d; --faint:#5f5a4d;
-    --gold:#e8b34a; --gold-dim:#b98a2e; --blood:#a8342a; --line:#2a2620;
+    --bg:#0b0806; --bg2:#14100b; --ink:#efe4cf; --muted:#a08d72; --faint:#665b48;
+    --gold:#e8b34a; --gold-dim:#b98a2e; --ember:#e08a2a; --ember-dim:#b56a1f; --blood:#b5432c; --line:#2c2418;
     --household:#e8952e; --threshold:#cdbfa0; --childstealing:#33b7ae; --regional:#e0559b;
     --weather:#d1443a; --corpse:#a074ff; --protective:#5fbf5a; --bonus:#4a95e6;
     --serif:"EB Garamond",Georgia,serif; --display:"Cinzel Decorative",serif; --head:"Cinzel",serif;
@@ -38,8 +38,8 @@
 
   /* nav */
   nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;
-    padding:14px 22px;background:linear-gradient(#0a0b0fdd,#0a0b0f00);backdrop-filter:blur(3px)}
-  nav .brand{font-family:var(--display);font-size:18px;color:var(--gold);letter-spacing:1px}
+    padding:14px 22px;background:linear-gradient(#0b0806dd,#0b080600);backdrop-filter:blur(3px)}
+  nav .brand{font-family:var(--display);font-size:18px;color:var(--ember);letter-spacing:1px}
   nav .links{display:flex;gap:22px;font-family:var(--head);font-size:13px;text-transform:uppercase;letter-spacing:2px}
   nav .links a{color:var(--muted)}nav .links a:hover{color:var(--gold)}
   @media(max-width:720px){nav .links{display:none}}
@@ -47,22 +47,22 @@
   /* hero */
   header.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
     text-align:center;padding:80px 22px 40px;
-    background:radial-gradient(120% 90% at 50% 30%, #16131a 0%, #0a0b0f 60%)}
+    background:radial-gradient(120% 90% at 50% 22%, #3a1e0b 0%, #1c1207 34%, #0b0806 62%)}
   .moon{position:absolute;top:12%;left:50%;transform:translateX(-50%);width:220px;height:220px;border-radius:50%;
     background:radial-gradient(circle at 40% 40%, #d8cca0 0%, #b7ac86 40%, #6c6650 100%);filter:blur(1px);opacity:.16}
   .hero .title{font-family:var(--display);font-weight:900;line-height:.98;letter-spacing:1px;
-    font-size:clamp(46px,10vw,120px);color:#f0e7cf;text-shadow:0 0 30px rgba(232,179,74,.25);position:relative;z-index:2;
+    font-size:clamp(46px,10vw,120px);color:#f6ead2;text-shadow:0 0 34px rgba(224,138,42,.32);position:relative;z-index:2;
     animation:flicker 5s infinite}
-  @keyframes flicker{0%,100%{text-shadow:0 0 30px rgba(232,179,74,.22)}
-    48%{text-shadow:0 0 24px rgba(232,179,74,.16)}50%{text-shadow:0 0 40px rgba(232,179,74,.30)}52%{text-shadow:0 0 22px rgba(232,179,74,.15)}}
+  @keyframes flicker{0%,100%{text-shadow:0 0 34px rgba(224,138,42,.28)}
+    48%{text-shadow:0 0 26px rgba(224,138,42,.20)}50%{text-shadow:0 0 46px rgba(231,148,51,.38)}52%{text-shadow:0 0 24px rgba(224,138,42,.18)}}
   .hero .sub{margin-top:14px;font-size:clamp(16px,2.4vw,22px);color:var(--muted);font-style:italic;max-width:640px;z-index:2}
   .hero .by{margin-top:8px;font-family:var(--head);letter-spacing:3px;text-transform:uppercase;font-size:13px;color:var(--gold-dim);z-index:2}
   .cta{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;z-index:2}
   .btn{font-family:var(--head);text-transform:uppercase;letter-spacing:2px;font-size:13px;padding:13px 26px;border-radius:2px;
-    border:1px solid var(--gold-dim);color:var(--gold);background:rgba(232,179,74,.05);cursor:pointer;transition:.2s}
-  .btn:hover{background:rgba(232,179,74,.14);box-shadow:0 0 24px rgba(232,179,74,.2)}
-  .btn.solid{background:var(--gold);color:#14100a;border-color:var(--gold)}
-  .btn.solid:hover{box-shadow:0 0 30px rgba(232,179,74,.45)}
+    border:1px solid var(--ember-dim);color:var(--ember);background:rgba(224,138,42,.06);cursor:pointer;transition:.2s}
+  .btn:hover{background:rgba(224,138,42,.16);box-shadow:0 0 24px rgba(224,138,42,.28)}
+  .btn.solid{background:linear-gradient(180deg,#e79433,#c9741f);color:#1c1206;border-color:var(--ember)}
+  .btn.solid:hover{box-shadow:0 0 34px rgba(224,138,42,.5)}
   .scrollcue{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);color:var(--faint);font-size:12px;
     letter-spacing:3px;font-family:var(--head);text-transform:uppercase;animation:bob 2.4s ease-in-out infinite}
   @keyframes bob{0%,100%{transform:translate(-50%,0);opacity:.6}50%{transform:translate(-50%,8px);opacity:1}}
@@ -74,24 +74,24 @@
   .rule{width:120px;height:1px;margin:18px auto 0;background:linear-gradient(90deg,transparent,var(--gold-dim),transparent)}
 
   /* MAP */
-  #map-section{background:linear-gradient(#0a0b0f,#0c0e14)}
+  #map-section{background:linear-gradient(#0b0806,#120c07)}
   .legend{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:22px auto 20px;max-width:900px}
   .legend .chip{display:inline-flex;align-items:center;gap:7px;font-family:var(--head);font-size:12px;letter-spacing:1px;
     text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer;
     transition:.15s;background:rgba(255,255,255,.02)}
-  .legend .chip:hover{border-color:var(--gold-dim);color:var(--ink)}
+  .legend .chip:hover{border-color:var(--ember-dim);color:var(--ink)}
   .legend .chip .dot{width:11px;height:11px;border-radius:50%;box-shadow:0 0 8px currentColor}
   .legend .chip.off{opacity:.32;filter:grayscale(.7)}
   .mapwrap{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;
-    background:radial-gradient(120% 120% at 50% 0%, #12131a, #090a0e);box-shadow:inset 0 0 120px rgba(0,0,0,.7)}
+    background:radial-gradient(120% 120% at 50% 0%, #1a140d, #0a0805);box-shadow:inset 0 0 120px rgba(0,0,0,.7)}
   #worldmap{display:block;width:100%;height:auto;cursor:grab}
   #worldmap:active{cursor:grabbing}
   .land{fill:#1b1a17;stroke:#3a3529;stroke-width:.4;transition:fill .3s}
   .graticule{fill:none;stroke:#241f18;stroke-width:.3}
-  .sphere{fill:#0c0d12;stroke:#3a3529;stroke-width:.6}
+  .sphere{fill:#0d0a06;stroke:#3a3529;stroke-width:.6}
   .pin{cursor:pointer;transition:.15s}
   .pin .halo{fill:currentColor;opacity:.22;animation:pulse 3s ease-in-out infinite}
-  .pin .core{fill:currentColor;stroke:#0a0b0f;stroke-width:.6}
+  .pin .core{fill:currentColor;stroke:#0b0806;stroke-width:.6}
   .pin:hover .core{stroke:#fff}
   .pin.dim{opacity:.08;pointer-events:none}
   @keyframes pulse{0%,100%{transform:scale(1);opacity:.22}50%{transform:scale(1.8);opacity:.05}}
@@ -119,7 +119,7 @@
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:30px}
   .card{border:1px solid var(--line);border-radius:8px;padding:18px 18px 20px;background:rgba(255,255,255,.015);
     transition:.2s;cursor:pointer;position:relative;overflow:hidden}
-  .card:hover{border-color:var(--gold-dim);transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.4)}
+  .card:hover{border-color:var(--ember-dim);transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.5),0 0 22px rgba(224,138,42,.12)}
   .card .cat-tag{display:inline-flex;align-items:center;gap:6px;font-family:var(--head);font-size:10px;letter-spacing:1.5px;
     text-transform:uppercase;padding:3px 9px;border-radius:999px;border:1px solid;margin-bottom:10px}
   .card h3{font-family:var(--head);font-size:21px;color:#efe6ce}
@@ -134,7 +134,7 @@
   .cat-cell .d{color:var(--muted);font-size:14px;margin-top:2px}
 
   /* about */
-  #about{background:linear-gradient(#0c0e14,#0a0b0f)}
+  #about{background:linear-gradient(#120c07,#0b0806)}
   .about-inner{max-width:760px;margin:0 auto;text-align:center}
   .about-inner p{color:var(--ink);font-size:19px}
   .about-inner .drop::first-letter{font-family:var(--display);font-size:64px;float:left;line-height:.8;padding:6px 12px 0 0;color:var(--gold)}
@@ -245,14 +245,14 @@
 const SPOTIFY_URL = "https://open.spotify.com/"; /* TODO: replace with Janae's Folklore Fangirl show link */
 
 const CATS = {
-  household:     {label:"Household & Domestic",      color:"#e8952e"},
-  threshold:     {label:"Threshold & Liminal",       color:"#cdbfa0"},
-  childstealing: {label:"Child-Stealing / Replacing",color:"#33b7ae"},
-  regional:      {label:"Localized / Regional",      color:"#e0559b"},
-  weather:       {label:"Weather-Associated",        color:"#d1443a"},
-  corpse:        {label:"Corpse-Adjacent / Undead",  color:"#a074ff"},
-  protective:    {label:"Protective Monsters",       color:"#5fbf5a"},
-  bonus:         {label:"Bonus Episodes",            color:"#4a95e6"}
+  household:     {label:"Household & Domestic",      color:"#e79433"},
+  threshold:     {label:"Threshold & Liminal",       color:"#d8c39a"},
+  childstealing: {label:"Child-Stealing / Replacing",color:"#4fa596"},
+  regional:      {label:"Localized / Regional",      color:"#cd6f6a"},
+  weather:       {label:"Weather-Associated",        color:"#c9741f"},
+  corpse:        {label:"Corpse-Adjacent / Undead",  color:"#a98fd0"},
+  protective:    {label:"Protective Monsters",       color:"#8a9a4e"},
+  bonus:         {label:"Bonus Episodes",            color:"#6f97b0"}
 };
 
 /* Janae's real episodes — Folklore Fangirl. Category = her legend; some are judgment calls (easy to retag). */
